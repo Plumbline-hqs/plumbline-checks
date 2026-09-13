@@ -5,7 +5,7 @@ Thanks for considering a contribution to Plumbline.
 Plumbline is three repositories in the `plumblinehq` org:
 
 - **plumbline-checks** — the SEP conformance checks, as a library and CLI
-- **plumbline-server** — scheduler, Postgres store, HTTP API
+- **plumbline-server** — Postgres store, HTTP API, the scheduled scan job
 - **plumbline-web** — the public directory
 
 This repo is `plumbline-checks`: pure check logic and nothing else. No

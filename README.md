@@ -1,9 +1,10 @@
 # plumbline-checks
 
 SEP conformance checks for Stellar anchors, as a TypeScript library and CLI.
-Plumbline continuously checks whether public Stellar anchors conform to the
-Stellar Ecosystem Proposals they claim to implement — read-only, against the
-unauthenticated surface only.
+Plumbline checks whether public Stellar anchors conform to the Stellar
+Ecosystem Proposals they claim to implement — read-only, against the
+unauthenticated surface only. The hosted instance scans every anchor on a
+15-minute schedule (`plumbline-server`), not continuously.
 
 ## Relationship to SDF anchor-tests
 
@@ -17,7 +18,7 @@ hosts it at anchor-validator.stellar.org. SEP-1 itself points at it under
 | | SDF anchor-tests | Plumbline |
 |---|---|---|
 | Who runs it | The anchor operator, on their own anchor | Plumbline, across the whole ecosystem |
-| When | On demand, at integration time | On a schedule, continuously |
+| When | On demand, at integration time | On a schedule, every 15 minutes |
 | Scope | Full flows including authenticated deposit/withdrawal | Read-only, unauthenticated surface only |
 | Output | Pass/fail for one run | Time series, regression detection, public directory |
 
