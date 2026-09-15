@@ -6,6 +6,27 @@ Ecosystem Proposals they claim to implement — read-only, against the
 unauthenticated surface only. The hosted instance scans every anchor on a
 15-minute schedule (`plumbline-server`), not continuously.
 
+## Installation
+
+The package is distributed from this repository's release tags rather than
+from npm. Depend on it by pinning a tag:
+
+```sh
+npm install github:plumblinehq/plumbline-checks#v0.2.3
+```
+
+The CLI runs the same way, without a local project:
+
+```sh
+npx github:plumblinehq/plumbline-checks#v0.2.3 run \
+  --home-domain testanchor.stellar.org --seps 1,10 --json
+npx github:plumblinehq/plumbline-checks#v0.2.3 checks list --sep 1
+```
+
+`plumbline-server` pins its checks dependency to the same tag in
+`package.json`; when a check is fixed upstream, the fix arrives there as a
+version bump.
+
 ## Relationship to SDF anchor-tests
 
 The Stellar Development Foundation maintains
