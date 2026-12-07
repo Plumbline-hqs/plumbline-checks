@@ -12,15 +12,15 @@ The package is distributed from this repository's release tags rather than
 from npm. Depend on it by pinning a tag:
 
 ```sh
-npm install github:Plumbline-hqs/plumbline-checks#v0.2.3
+npm install github:Plumbline-hqs/plumbline-checks#v0.2.4
 ```
 
 The CLI runs the same way, without a local project:
 
 ```sh
-npx github:Plumbline-hqs/plumbline-checks#v0.2.3 run \
+npx github:Plumbline-hqs/plumbline-checks#v0.2.4 run \
   --home-domain testanchor.stellar.org --seps 1,10 --json
-npx github:Plumbline-hqs/plumbline-checks#v0.2.3 checks list --sep 1
+npx github:Plumbline-hqs/plumbline-checks#v0.2.4 checks list --sep 1
 ```
 
 `plumbline-server` pins its checks dependency to the same tag in
