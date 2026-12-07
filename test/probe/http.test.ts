@@ -43,7 +43,7 @@ describe("RateLimitedHttpClient", () => {
     const client = new RateLimitedHttpClient({ fetchImpl, minIntervalMs: 0, jitterMs: 0 });
     await client.get("https://example.com/");
     expect(seen[0]).toBe(DEFAULT_USER_AGENT);
-    expect(DEFAULT_USER_AGENT).toContain("https://github.com/plumblinehq/plumbline-checks");
+    expect(DEFAULT_USER_AGENT).toContain("https://github.com/Plumbline-hqs/plumbline-checks");
   });
 
   it("allows the User-Agent to be overridden", async () => {

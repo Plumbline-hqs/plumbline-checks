@@ -46,12 +46,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/plumblinehq/plumbline-checks.git"
+    "url": "git+https://github.com/Plumbline-hqs/plumbline-checks.git"
   },
   "bugs": {
-    "url": "https://github.com/plumblinehq/plumbline-checks/issues"
+    "url": "https://github.com/Plumbline-hqs/plumbline-checks/issues"
   },
-  "homepage": "https://github.com/plumblinehq/plumbline-checks#readme",
+  "homepage": "https://github.com/Plumbline-hqs/plumbline-checks#readme",
   "dependencies": {
     "@stellar/stellar-sdk": "^17.0.1",
     "smol-toml": "^1.8.0"

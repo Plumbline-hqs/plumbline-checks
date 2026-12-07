@@ -11,7 +11,7 @@ export const DEFAULT_TIMEOUT_MS = 15_000;
 export const DEFAULT_MAX_BODY_BYTES = 1024 * 1024;
 /** User-Agent carrying a contact URL; may be overridden per deployment. */
 export const DEFAULT_USER_AGENT =
-  "plumbline-checks (+https://github.com/plumblinehq/plumbline-checks)";
+  "plumbline-checks (+https://github.com/Plumbline-hqs/plumbline-checks)";
 
 export interface HttpClientOptions {
   /** Minimum gap between requests to the same host, ms. Default 2000. */
