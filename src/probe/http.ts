@@ -9,9 +9,13 @@ export const DEFAULT_JITTER_MS = 400;
 export const DEFAULT_TIMEOUT_MS = 15_000;
 /** Cap on response bodies kept by the client, bytes. Evidence truncates further. */
 export const DEFAULT_MAX_BODY_BYTES = 1024 * 1024;
-/** User-Agent carrying a contact URL; may be overridden per deployment. */
+/**
+ * User-Agent carrying a contact URL and address; may be overridden per
+ * deployment. An anchor operator reading its logs must be able to reach a
+ * person from the string alone, which is the point of the politeness boundary.
+ */
 export const DEFAULT_USER_AGENT =
-  "plumbline-checks (+https://github.com/Plumbline-hqs/plumbline-checks)";
+  "plumbline-checks (+https://github.com/Plumbline-hqs/plumbline-checks; vjfamzy@gmail.com)";
 
 export interface HttpClientOptions {
   /** Minimum gap between requests to the same host, ms. Default 2000. */
@@ -22,7 +26,7 @@ export interface HttpClientOptions {
   timeoutMs?: number;
   /** Cap on response bodies kept by the client, bytes. Default 1 MiB. */
   maxBodyBytes?: number;
-  /** User-Agent to send; must carry a contact URL. */
+  /** User-Agent to send; must carry a contact URL or address. */
   userAgent?: string;
   /** Per-run artifact cache; responses are keyed by "METHOD url". */
   cache?: ArtifactCache;
@@ -84,7 +88,8 @@ class HostGate {
  * The probe's HTTP client. Implements the {@link HttpClient} contract from
  * core with the politeness guarantees the project is built on: read-only
  * methods, one request in flight per host, a minimum gap plus jitter, a
- * User-Agent carrying a contact URL, and an optional per-run artifact cache.
+ * User-Agent carrying a contact URL and address, and an optional per-run
+ * artifact cache.
  */
 export class RateLimitedHttpClient implements HttpClient {
   private readonly gates = new Map<string, HostGate>();

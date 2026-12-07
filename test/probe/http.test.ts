@@ -34,7 +34,7 @@ describe("RateLimitedHttpClient", () => {
     expect(calls[0]?.init.method).toBe("GET");
   });
 
-  it("sends a User-Agent carrying a contact URL", async () => {
+  it("sends a User-Agent carrying a contact URL and address", async () => {
     const seen: string[] = [];
     const fetchImpl = async (_url: string | URL | Request, init?: RequestInit): Promise<Response> => {
       seen.push(new Headers(init?.headers).get("user-agent") ?? "");
@@ -44,6 +44,9 @@ describe("RateLimitedHttpClient", () => {
     await client.get("https://example.com/");
     expect(seen[0]).toBe(DEFAULT_USER_AGENT);
     expect(DEFAULT_USER_AGENT).toContain("https://github.com/Plumbline-hqs/plumbline-checks");
+    // The politeness boundary is only real if the string carries a way to
+    // reach a person, not just a repository an operator cannot ask anything of.
+    expect(DEFAULT_USER_AGENT).toContain("vjfamzy@gmail.com");
   });
 
   it("allows the User-Agent to be overridden", async () => {
